@@ -19,12 +19,12 @@ const allowedOrigins = [
 const isAllowedOrigin = (origin: string): boolean => {
   // Check exact matches
   if (allowedOrigins.includes(origin)) return true;
-  
+
   // Allow all Vercel preview URLs for this project
   if (origin.includes('readmd-dev-frontend') && origin.endsWith('.vercel.app')) {
     return true;
   }
-  
+
   return false;
 };
 
