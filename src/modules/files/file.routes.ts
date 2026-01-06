@@ -12,6 +12,9 @@ router.post(
   (req, res, next) => fileController.uploadFileAnonymous(req, res, next)
 );
 
+// Public file access (no auth required)
+router.get('/:id', (req, res, next) => fileController.getFilePublic(req, res, next));
+
 // All other file routes require authentication
 router.use(authMiddleware);
 
@@ -22,7 +25,6 @@ router.post(
   (req, res, next) => fileController.uploadFile(req, res, next)
 );
 router.post('/:id/claim', (req, res, next) => fileController.claimFile(req, res, next));
-router.get('/:id', (req, res, next) => fileController.getFile(req, res, next));
 router.delete('/:id', (req, res, next) => fileController.deleteFile(req, res, next));
 
 export default router;

@@ -73,6 +73,42 @@ export class FileController {
     }
   }
 
+  async getFilePublic(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = req.params;
+      if (!id) {
+        sendError(res, 'File ID is required', 400);
+        return;
+      }
+
+      // Try to get the file as public first
+      const file = await fileService.getFileByIdPublic(id);
+
+      // Check if the file is public
+      if (file.visibility === 'public') {
+        // Public files are accessible to everyone
+        sendSuccess(res, file);
+        return;
+      }
+
+      // For private/unlisted files, authentication is required
+      if (!req.user) {
+        sendError(res, 'File not found or access denied', 404);
+        return;
+      }
+
+      // Check if the authenticated user owns this file
+      if (file.ownerId !== req.user.id) {
+        sendError(res, 'File not found or access denied', 404);
+        return;
+      }
+
+      sendSuccess(res, file);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async uploadFile(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       if (!req.user) {
