@@ -2,6 +2,7 @@ import express, { Express, Request, Response } from 'express';
 import cors from 'cors';
 import authRoutes from './modules/auth/auth.routes';
 import fileRoutes from './modules/files/file.routes';
+import userRoutes from './modules/users/user.routes';
 import { errorMiddleware } from './middleware/error.middleware';
 import { sendError } from './utils/responses';
 
@@ -56,6 +57,7 @@ app.get('/health', (_req: Request, res: Response) => {
 // API routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/files', fileRoutes);
+app.use('/api/v1/users', userRoutes);
 
 // 404 handler
 app.use((_req: Request, res: Response) => {
